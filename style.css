@@ -69,9 +69,8 @@ body {
     width: 300px;
     height: 300px;
     background: var(--accent-color);
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+    top: calc(50% - 150px);
+    left: calc(50% - 150px);
     animation-delay: -10s;
 }
 
@@ -89,10 +88,11 @@ body {
 .game-container {
     width: 100%;
     max-width: 600px;
-    padding: 2rem;
+    padding: 1.5rem;
     display: flex;
     flex-direction: column;
-    gap: 2rem;
+    align-items: center;
+    gap: 1.5rem;
     z-index: 1;
 }
 
@@ -138,9 +138,9 @@ h1 {
     backdrop-filter: blur(10px);
     border: 1px solid var(--border-color);
     border-radius: 16px;
-    /* Fixed size prevents content from growing the board */
-    width: 540px;
-    height: 540px;
+    /* Responsive square size that prevents overflow on short or narrow viewports */
+    width: min(520px, 92vw, 64vh);
+    aspect-ratio: 1 / 1;
 }
 
 /* Local Board */
@@ -153,7 +153,7 @@ h1 {
     background: rgba(0, 0, 0, 0.2);
     border-radius: 8px;
     border: 1px solid var(--border-color);
-    transition: all 0.3s ease;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
     position: relative;
     /* Prevent content from sizing the board */
     overflow: hidden;
@@ -177,11 +177,12 @@ h1 {
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 4rem;
+    font-size: clamp(2rem, 8vw, 4rem);
     font-weight: 800;
     border-radius: 8px;
     z-index: 2;
     backdrop-filter: blur(2px);
+    pointer-events: none;
 }
 
 .local-board.won-x::after {
@@ -207,20 +208,34 @@ h1 {
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 1.1rem;
+    font-family: inherit;
+    font-size: clamp(0.8rem, 2.2vw, 1.15rem);
     font-weight: 600;
+    color: inherit;
+    border: none;
     border-radius: 4px;
-    cursor: pointer;
+    cursor: default;
     transition: background-color 0.2s;
     background: rgba(255, 255, 255, 0.03);
+    user-select: none;
     /* Prevent text from sizing the cell */
     overflow: hidden;
     min-height: 0;
     min-width: 0;
 }
 
-.cell:hover:not(.x):not(.o) {
+.local-board.active .cell:not(:disabled) {
+    cursor: pointer;
+}
+
+.local-board.active .cell:not(:disabled):hover {
     background: var(--hover-bg);
+}
+
+.cell:focus-visible,
+.btn-primary:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
 }
 
 .cell.x {
@@ -240,6 +255,7 @@ h1 {
 }
 
 .btn-primary {
+    font-family: inherit;
     background: var(--accent-color);
     color: var(--bg-color);
     border: none;
@@ -248,7 +264,7 @@ h1 {
     font-weight: 600;
     border-radius: 12px;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .btn-primary:hover {
@@ -280,11 +296,12 @@ h1 {
     justify-content: center;
     align-items: center;
     z-index: 100;
-    transition: opacity 0.3s;
+    transition: opacity 0.3s, visibility 0.3s;
 }
 
 .overlay.hidden {
     opacity: 0;
+    visibility: hidden;
     pointer-events: none;
 }
 
@@ -314,8 +331,6 @@ h1 {
     }
 
     .ultimate-board {
-        width: 90vw;
-        height: 90vw;
         gap: 6px;
         padding: 6px;
     }
@@ -323,8 +338,17 @@ h1 {
     .local-board {
         padding: 4px;
     }
+}
 
-    .cell {
-        font-size: 0.85rem;
+@media (prefers-reduced-motion: reduce) {
+    .blob {
+        animation: none;
+    }
+
+    .local-board,
+    .cell,
+    .btn-primary,
+    .overlay {
+        transition: none;
     }
 }
