@@ -1,26 +1,26 @@
 # Ultimate Tic Tac Toe
 
-A premium, interactive web application for playing Ultimate Tic Tac Toe.
+A bright, tactile, kid-friendly web game for playing **Ultimate Tic Tac Toe** together on one screen.
 
 ✨ **Vibe Coded** with ❤️
 
 ## 🎮 Features
 
-- **Nested Board Play**: Classic Ultimate Tic Tac Toe rules with 9 local boards forming one global grid.
-- **Local Multi-player**: Play against a friend on the same browser.
-- **Intelligent Logic**: 
-  - Automatic win detection for both local boards and the final global game.
-  - Forced-move constraints based on previous player's action.
-  - "Open move" handling when sent to an already completed board.
-- **Premium UI/UX**:
-  - Sleek **Glassmorphism** design.
-  - Dynamic **Background Animations** with glowing blobs.
-  - Smooth transitions and micro-animations.
-  - Fully **Responsive** layout for mobile and desktop.
-- **Quality of Life**:
-  - Live turn indicators.
-  - Next move hints (identifies which board is active).
-  - "New Game" reset functionality at any time.
+- **Classic Ultimate Tic Tac Toe Rules**:
+  - 9 mini-boards forming one big 3×3 board.
+  - Forced-board targeting based on the previous player's square.
+  - Automatic "Free Pick!" open moves when sent to a completed board.
+  - Full win & draw detection for both local mini-boards and the global game.
+- **Built for Two Kids Playing Together**:
+  - **Custom Mascots & Editable Names**: Tap your animal icon to cycle mascots (🦊, 🦖, 🐼, 🚀, 🦄, and more) and tap your name to personalize it.
+  - **Persistent Scoreboard & Fair Rematches**: Tracks wins and ties across rounds and automatically alternates who goes first on Play Again.
+  - **Visual Learning Aids**: Hovering a square previews the `NEXT` board, the last move stays highlighted, tapping a locked board gently nudges the playable board, and a 3-step illustrated **Rules** modal explains how to play.
+  - **Oops-Proof Controls**: Includes an **Undo** button for accidental taps and a two-tap safeguard on **Reset Scores**.
+  - **Playful Feedback**: Synthesized Web Audio sound effects (with a mute toggle) and a confetti victory celebration with a **Look at Board** peek option.
+- **Tactile & Responsive Design**:
+  - Warm tabletop boardgame aesthetic with crisp SVG X/O marks.
+  - Single-viewport layout tailored for desktops, tablets, and phones.
+  - Keyboard-accessible controls and `prefers-reduced-motion` support.
 
 ## 🚀 Deployment
 
@@ -31,4 +31,4 @@ This is a static web app with zero dependencies and no server. It's hosted on Gi
 
 - Vanilla HTML5
 - CSS3 (Custom Properties, Grid, Flexbox)
-- JavaScript (ES6+)
+- JavaScript (ES6+, Web Audio API, Canvas Confetti)
